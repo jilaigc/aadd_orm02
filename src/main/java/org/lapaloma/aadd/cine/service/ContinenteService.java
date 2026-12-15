@@ -8,26 +8,29 @@ import org.lapaloma.aadd.cine.model.Continente;
 
 public class ContinenteService {
 
-	private final IContinente continenteDAO = new ContinenteHibernate();
+	private final IContinente continenteDao;
+
+	public ContinenteService() {
+		this.continenteDao = new ContinenteHibernate();
+	}
 
 	public void insertarContinente(Continente continente) {
-		continenteDAO.insertarContinente(continente);
+		continenteDao.insertarContinente(continente);
 	}
 
 	public Continente obtenerContinentePorCodigo(String codigo) {
-		return continenteDAO.obtenerContinentePorCodigo(codigo);
+		return continenteDao.obtenerContinentePorCodigo(codigo);
 	}
 
 	public List<Continente> obtenerListaDeContinentes() {
-		return continenteDAO.obtenerListaDeContinentes();
+		return continenteDao.obtenerListaDeContinentes();
 	}
 
 	public void actualizarContinente(Continente continente) {
-		continenteDAO.actualizarContinente(continente);
+		continenteDao.actualizarContinente(continente);
 	}
 
 	public void borrarContinente(Continente continente) {
-		continenteDAO.borrarContinente(continente);
+		continenteDao.borrarContinente(continente);
 	}
-
 }

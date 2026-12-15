@@ -69,16 +69,20 @@ public class ContinenteHibernate implements IContinente {
 		if (continente == null) {
 			return;
 		}
+
 		Session session = HibernateUtil.getSession();
 		Transaction t = session.beginTransaction();
 		String codigo = continente.getCodigo();
 
 		try {
+			
+			// 1. Borramos primero los paises relacionados con el continente
 			String borrarPaises = "DELETE FROM Pais p WHERE p.continente.codigo = :codigo";
 			session.createMutationQuery(borrarPaises)
 					.setParameter("codigo", codigo)
 					.executeUpdate();
 
+			// 2. Después borrar el continente dentro de la misma transacción
 			Continente continenteABorrar = session.find(Continente.class, codigo);
 			if (continenteABorrar != null) {
 				session.remove(continenteABorrar);
